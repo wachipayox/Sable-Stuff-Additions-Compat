@@ -21,7 +21,7 @@ public class SableSaCompat {
 
     //config variables are in both sides but only changed/used by their respective enviroment
     public static final double grapplinRange = 75;
-    public static boolean hideFpArmorHand;
+    public static boolean hideFpArmorHand, showNetheriteExoskeletonFirstPersonArmor;
     public static boolean allowBlockEntityPicking;
 
     public SableSaCompat(IEventBus modEventBus, ModContainer modContainer) {
@@ -54,6 +54,7 @@ public class SableSaCompat {
 
     public static void loadClientConfig(){
         hideFpArmorHand = ClientConfig.HIDE_FIRST_PERSON_ARMOR.getAsBoolean();
+        showNetheriteExoskeletonFirstPersonArmor = ClientConfig.NETHERITE_EXOSKELETON_FIRST_PERSON.getAsBoolean();
     }
 
     public static void loadCommonConfig(){
