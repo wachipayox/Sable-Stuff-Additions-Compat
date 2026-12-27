@@ -157,7 +157,7 @@ dependencies {
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
     //create sa
-    implementation("curse.maven:create-stuff-additions-466792:8664066") //2.1.4b
+    implementation("curse.maven:create-stuff-additions-466792:9968955") //2.1.5a
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -20,8 +20,9 @@ public class SableSaCompat {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     //config variables are in both sides but only changed/used by their respective enviroment
-    public static final double grapplinRange = 75;
-    public static boolean hideFpArmorHand, showNetheriteExoskeletonFirstPersonArmor;
+    /// Twice the grapplin whisk range (75), a longer chain means that its hook position is not valid
+    public static final double MAX_CHAIN_RENDER_DISTANCE = 150;
+    public static boolean hideFpArmorHand;
     public static boolean allowBlockEntityPicking;
 
     public SableSaCompat(IEventBus modEventBus, ModContainer modContainer) {
@@ -38,8 +39,8 @@ public class SableSaCompat {
     public void configReload(ModConfigEvent.Reloading event) {
         if(event.getConfig().getModId().equals(MODID)) {
             switch (event.getConfig().getType()){
-                case CLIENT: loadClientConfig();
-                case COMMON: loadCommonConfig();
+                case CLIENT -> loadClientConfig();
+                case COMMON -> loadCommonConfig();
             }
         }
     }
@@ -54,7 +55,6 @@ public class SableSaCompat {
 
     public static void loadClientConfig(){
         hideFpArmorHand = ClientConfig.HIDE_FIRST_PERSON_ARMOR.getAsBoolean();
-        showNetheriteExoskeletonFirstPersonArmor = ClientConfig.NETHERITE_EXOSKELETON_FIRST_PERSON.getAsBoolean();
     }
 
     public static void loadCommonConfig(){
